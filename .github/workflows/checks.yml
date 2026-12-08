@@ -11,9 +11,7 @@ on:
 
   pull_request:
 
-# The job only reads the repository.
-permissions:
-  contents: read
+permissions: {}
 
 # A new push to the same branch makes the running check pointless.
 concurrency:
@@ -28,12 +26,16 @@ jobs:
     runs-on: windows-latest
     # The suite takes under a minute; a hung Tk, WMI or serial call must not hold the runner for hours.
     timeout-minutes: 20
+    permissions:
+      contents: read  # checkout
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.1
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
           # The uv that uv.lock resolves for pre-commit-uv, so CI and a local run use the same one.
           version: "0.12.23"
@@ -47,3 +49,12 @@ jobs:
       # The same hooks as a local commit: ruff, ty, the test suite and the lock-file check.
       - name: Pre-commit on all files
         run: uv run pre-commit run --all-files
+
+  dependabot-merge:
+    # merges a patch or minor update of Dependabot after the checks pass
+    needs: checks
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    uses: ALERTua/ci-workflows/.github/workflows/dependabot-merge.yml@v4.3.0
+    permissions:
+      contents: write # merge of the pull request
+      pull-requests: write # merge of the pull request
