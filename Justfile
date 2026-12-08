@@ -21,7 +21,10 @@ lint:
     uv run ruff check --fix
 
 pre:
-    uv run pre-commit run --all-files
+    uv run pre-commit run
+
+pre-all *args:
+    just pre --all-files {{args}}
 
 sync:
     uv sync --dev
