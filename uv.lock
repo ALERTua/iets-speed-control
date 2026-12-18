@@ -258,15 +258,15 @@ wheels = [
 
 [[package]]
 name = "pre-commit-uv"
-version = "4.4.4"
+version = "4.4.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pre-commit" },
     { name = "uv" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1e/e4/e10513300ce7bedfd967c979a0c8577e452de2b3f011fe79791b4bbe2774/pre_commit_uv-4.4.4.tar.gz", hash = "sha256:0d24adfe6e4c59680683c4372bd0237030fa00f9f76a429cc6a0880a680b150c", size = 12770, upload-time = "2026-12-06T18:49:11.878Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/90/c0/332744d74911526ee90009f0103e5d18e7fb5f07175a5ccb02fbe72acd4d/pre_commit_uv-4.4.7.tar.gz", hash = "sha256:1cbdf3cab9bdc81ed06b0b10266f333e419f843713f0566000f735a7bd712449", size = 14300, upload-time = "2026-12-15T00:21:26.785Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/45/89/774c9f37c015a7cd60ad30a10f5818f9933b453b6461374af595f757691a/pre_commit_uv-4.4.4-py3-none-any.whl", hash = "sha256:adb33ba6e0e83059b410646c4e98124a0b30eedc6f9c52ef93dd5ac6e82005e9", size = 57882, upload-time = "2026-12-06T18:49:10.732Z" },
+    { url = "https://files.pythonhosted.org/packages/36/22/f7ada1160f48791101d7c1fac761ff5c7fec238947abe4ad7eccad6a7a0e/pre_commit_uv-4.4.7-py3-none-any.whl", hash = "sha256:06cf77120783f837e2be04779358171e4acc215125abe0540d9a299f9e2b9e23", size = 58677, upload-time = "2026-12-15T00:21:25.476Z" },
 ]
 
 [[package]]
